@@ -12,7 +12,14 @@ using FreelanceMarketplaceApi.Services;
 using FreelanceMarketplaceApi.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
-
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(port))
+{
+    builder.WebHost.ConfigureKestrel(options =>
+    {
+        options.ListenAnyIP(int.Parse(port));
+    });
+}
 // =============================================================================
 // 1. КОНФІГУРАЦІЯ НАЛАШТУВАНЬ (MongoDB & JWT)
 // =============================================================================
