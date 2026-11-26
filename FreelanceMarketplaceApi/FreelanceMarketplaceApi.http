@@ -1,0 +1,6 @@
+@FreelanceMarketplaceApi_HostAddress = http://localhost:5183
+
+GET {{FreelanceMarketplaceApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
