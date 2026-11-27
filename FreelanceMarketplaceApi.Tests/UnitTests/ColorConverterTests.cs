@@ -13,7 +13,7 @@ public class ColorConverterTests
     }
 
     [Theory]
-    [InlineData(255, 255, 255, "#000000")]
+    [InlineData(255, 255, 255, "#FFFFFF")]
     [InlineData(0, 0, 0, "#000000")]
     [InlineData(255, 0, 0, "#FF0000")]
     [InlineData(52, 152, 219, "#3498DB")]
