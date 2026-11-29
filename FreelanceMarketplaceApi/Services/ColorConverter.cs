@@ -2,10 +2,6 @@ using System.Globalization;
 
 namespace FreelanceMarketplaceApi.Services;
 
-/// <summary>
-/// Сервіс конвертації та обробки кольорів HEX <-> RGB (ЛР5, Завдання 3, Варіант 1: TDD).
-/// Реалізовано за повним циклом Red -> Green -> Refactor.
-/// </summary>
 public class ColorConverter
 {
     private const double LuminanceRedWeight = 0.2126;
@@ -13,9 +9,7 @@ public class ColorConverter
     private const double LuminanceBlueWeight = 0.0722;
     private const double DarkThreshold = 128.0;
 
-    /// <summary>
-    /// Конвертує RGB значення (0..255) у рядок HEX вигляду "#RRGGBB".
-    /// </summary>
+    
     public string ToHex(int r, int g, int b)
     {
         ValidateRgbComponent(r, nameof(r));
@@ -25,9 +19,7 @@ public class ColorConverter
         return $"#{r:X2}{g:X2}{b:X2}";
     }
 
-    /// <summary>
-    /// Конвертує HEX рядок ("#RRGGBB", "RRGGBB", "#RGB") у кортеж (R, G, B).
-    /// </summary>
+  
     public (int R, int G, int B) ToRgb(string hex)
     {
         ArgumentNullException.ThrowIfNull(hex);
@@ -58,9 +50,7 @@ public class ColorConverter
         return (r, g, b);
     }
 
-    /// <summary>
-    /// Обчислює відносну яскравість кольору за стандартом W3C (0.0..255.0).
-    /// </summary>
+   
     public double CalculateLuminance(int r, int g, int b)
     {
         ValidateRgbComponent(r, nameof(r));
@@ -70,9 +60,7 @@ public class ColorConverter
         return (LuminanceRedWeight * r) + (LuminanceGreenWeight * g) + (LuminanceBlueWeight * b);
     }
 
-    /// <summary>
-    /// Визначає, чи є колір темним (яскравість < 128.0).
-    /// </summary>
+   
     public bool IsDarkColor(int r, int g, int b)
     {
         return CalculateLuminance(r, g, b) < DarkThreshold;
